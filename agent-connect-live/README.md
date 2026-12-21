@@ -31,3 +31,12 @@ Host-side enforcement, symlink confinement on the target host, unifying the
 three execution paths, CI/daemon deployment on the external machine, and
 configuring real keys/clients there. This promotion is proven in this
 workspace; external deployment needs the env vars above + a real key.
+
+## Host-side enforcement (added 2026-12-21)
+`host_guard.py` re-validates on the target host at execution time: argv
+allowlist re-applied, realpath confinement, symlink components denied,
+argv-direct execution (no shell), scrubbed env, timeout/output cap,
+mode-600 audit of allow/deny. `accept_and_run()` = signed-envelope ingress
++ host-validated execution. `install-host.sh` is dry-run by default;
+`.env.example` lists required config (never commit a filled `.env`).
+Suite: 36 tests, combined run green.
