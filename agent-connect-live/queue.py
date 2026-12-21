@@ -145,3 +145,9 @@ def dlq_replay(task_id,dry_run=True):
     if not row or row[0]!='dead_lettered':return False
     if dry_run:return "dry_run_ok"
     c.execute("UPDATE tasks SET status='created',attempt=0,error=NULL WHERE task_id=?",(task_id,));c.commit();return True
+
+def counts():
+    """Truthful state counts from the one queue (unified path)."""
+    c=db()
+    rows=c.execute("SELECT status,COUNT(*) FROM tasks GROUP BY status").fetchall()
+    return {r[0]:r[1] for r in rows}

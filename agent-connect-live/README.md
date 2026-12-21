@@ -40,3 +40,10 @@ mode-600 audit of allow/deny. `accept_and_run()` = signed-envelope ingress
 + host-validated execution. `install-host.sh` is dry-run by default;
 `.env.example` lists required config (never commit a filled `.env`).
 Suite: 36 tests, combined run green.
+
+## Unified execution path (added 2026-12-21)
+`bus.py` is the one way in: signed envelope -> accept gate -> strict-idempotent
+queue -> worker ingress gate -> dispatch -> hash-chained event stream.
+Direct `run_task`, raw queue submit, and legacy unsigned `router.py` are
+superseded; `router.py` now raises ImportError on purpose. `bus.counts()`
+reads truthful state from the one queue. Suite: 42 tests, combined green.
